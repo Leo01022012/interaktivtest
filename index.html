@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interaktiv Test Platformasi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS kodlari - sizdagi kabi */
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --warning-color: #f39c12;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --gray-color: #7f8c8d;
+            --white-color: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --border-radius: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: var(--white-color);
+            padding: 25px 0;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .role-selector {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .role-btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .role-btn.teacher {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+        }
+
+        .role-btn.student {
+            background-color: var(--secondary-color);
+            color: var(--white-color);
+        }
+
+        .role-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .section {
+            background: var(--white-color);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--light-color);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .col {
+            flex: 1;
+        }
+
+        .select-subject {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .subject-option {
+            padding: 15px;
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .subject-option:hover {
+            background-color: #d5dbdb;
+        }
+
+        .subject-option.selected {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+        }
+
+        .question-editor {
+            border: 2px solid var(--light-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .correct-option {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+        }
+
+        .btn-success {
+            background-color: var(--secondary-color);
+            color: var(--white-color);
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: var(--white-color);
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: var(--white-color);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .test-code {
+            background-color: var(--dark-color);
+            color: var(--white-color);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .tests-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .test-card {
+            background: var(--white-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .test-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .test-card h3 {
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        .test-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: var(--gray-color);
+        }
+
+        .test-subject {
+            display: inline-block;
+            padding: 5px 12px;
+            background-color: var(--light-color);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .test-card .btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .test-container {
+            background: var(--white-color);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .test-container.active {
+            display: block;
+        }
+
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-color);
+        }
+
+        .test-info {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 0.9rem;
+            color: var(--gray-color);
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background-color: var(--light-color);
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .question-box {
+            margin-bottom: 30px;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            padding: 15px;
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            background-color: #d5dbdb;
+        }
+
+        .option.selected {
+            border-color: var(--primary-color);
+            background-color: #e3f2fd;
+        }
+
+        .results-container {
+            background: var(--white-color);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            display: none;
+        }
+
+        .results-container.active {
+            display: block;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(var(--secondary-color) 0% 0%, var(--light-color) 0% 100%);
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .score-inner {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: var(--white-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+
+        .score-label {
+            font-size: 1rem;
+            color: var(--gray-color);
+        }
+
+        .results-details {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            text-align: left;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .results-table th, .results-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--light-color);
+        }
+
+        .results-table th {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+        }
+
+        .correct-answer {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .wrong-answer {
+            color: var(--danger-color);
+            font-weight: 600;
+        }
+
+        .teacher-results {
+            display: none;
+        }
+
+        .teacher-results.active {
+            display: block;
+        }
+
+        .student-result-card {
+            background: var(--white-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--gray-color);
+            font-size: 0.9rem;
+            margin-top: 30px;
+            border-top: 1px solid var(--light-color);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--white-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-success {
+            background-color: #d5edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        @media (max-width: 768px) {
+            .row {
+                flex-direction: column;
+            }
+            
+            .role-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .test-info {
+                flex-direction: column;
+            }
+            
+            .tests-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-graduation-cap"></i> Interaktiv Test Platformasi</h1>
+            <p>O'qituvchilar test yaratadi, o'quvchilar test ishlaydi - Hammaga ochiq!</p>
+        </header>
+
+        <div class="alert alert-success" id="infoAlert">
+            <i class="fas fa-info-circle"></i> Platforma ishga tushdi. O'qituvchi yoki O'quvchi roliga o'ting.
+        </div>
+
+        <div class="role-selector" id="roleSelector">
+            <button class="role-btn teacher" id="teacherBtn">
+                <i class="fas fa-chalkboard-teacher"></i> O'qituvchi
+            </button>
+            <button class="role-btn student" id="studentBtn">
+                <i class="fas fa-user-graduate"></i> O'quvchi
+            </button>
+        </div>
+
+        <!-- O'qituvchi bo'limi -->
+        <div class="section active" id="teacherSection">
+            <h2 class="section-title"><i class="fas fa-chalkboard-teacher"></i> O'qituvchi Paneli</h2>
+            
+            <div class="alert alert-success" id="teacherAlert" style="display: none;">
+                <i class="fas fa-check-circle"></i> Test muvaffaqiyatli yaratildi! Test kodi: <strong id="createdTestCode"></strong>
+            </div>
+            
+            <div class="form-group">
+                <h3>Yangi Test Yaratish</h3>
+            </div>
+            
+            <div class="row">
+                <div class="col">
+                    <div class="form-group">
+                        <label for="teacherName"><i class="fas fa-user"></i> O'qituvchi Familya va Ismi</label>
+                        <input type="text" id="teacherName" class="form-control" placeholder="Familiya Ism">
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-group">
+                        <label for="testName"><i class="fas fa-pen"></i> Test Nomi</label>
+                        <input type="text" id="testName" class="form-control" placeholder="Test nomini kiriting">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col">
+                    <div class="form-group">
+                        <label for="classLevel"><i class="fas fa-users"></i> Sinf</label>
+                        <select id="classLevel" class="form-control">
+                            <option value="">Sinfni tanlang</option>
+                            <option value="5">5-sinf</option>
+                            <option value="6">6-sinf</option>
+                            <option value="7">7-sinf</option>
+                            <option value="8">8-sinf</option>
+                            <option value="9">9-sinf</option>
+                            <option value="10">10-sinf</option>
+                            <option value="11">11-sinf</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-group">
+                        <label><i class="fas fa-clock"></i> Test Vaqti (dagiqa)</label>
+                        <input type="number" id="testTime" class="form-control" value="45" min="5" max="180">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label><i class="fas fa-book"></i> Fan</label>
+                <div class="select-subject" id="subjectSelector">
+                    <div class="subject-option" data-subject="algebra">Algebra</div>
+                    <div class="subject-option" data-subject="geometriya">Geometriya</div>
+                    <div class="subject-option" data-subject="matematika">Matematika</div>
+                    <div class="subject-option" data-subject="ingliz-tili">Ingliz tili</div>
+                    <div class="subject-option" data-subject="fizika">Fizika</div>
+                    <div class="subject-option" data-subject="tarix">Tarix</div>
+                    <div class="subject-option" data-subject="kimyo">Kimyo</div>
+                    <div class="subject-option" data-subject="biologiya">Biologiya</div>
+                    <div class="subject-option" data-subject="ona-tili">Ona tili</div>
+                    <div class="subject-option" data-subject="adabiyot">Adabiyot</div>
+                </div>
+                <input type="hidden" id="selectedSubject" value="">
+            </div>
+            
+            <div class="form-group">
+                <h3>Savollar qo'shish</h3>
+                <div id="questionsContainer">
+                    <!-- Savollar bu yerga JavaScript orqali qo'shiladi -->
+                </div>
+                <button class="btn btn-success" id="addQuestionBtn">
+                    <i class="fas fa-plus"></i> Yangi Savol Qo'shish
+                </button>
+            </div>
+            
+            <div class="form-group">
+                <button class="btn btn-primary" id="createTestBtn">
+                    <i class="fas fa-save"></i> Testni Yaratish
+                </button>
+            </div>
+            
+            <hr style="margin: 30px 0;">
+            
+            <div class="form-group">
+                <h3>Yaratilgan Testlar</h3>
+                <div class="tests-list" id="createdTestsList">
+                    <!-- Testlar bu yerga yuklanadi -->
+                </div>
+            </div>
+        </div>
+
+        <!-- O'quvchi bo'limi -->
+        <div class="section" id="studentSection">
+            <h2 class="section-title"><i class="fas fa-user-graduate"></i> O'quvchi Paneli</h2>
+            
+            <div class="row">
+                <div class="col">
+                    <div class="form-group">
+                        <label for="studentName"><i class="fas fa-user"></i> O'quvchi Familya va Ismi</label>
+                        <input type="text" id="studentName" class="form-control" placeholder="Familiya Ism">
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-group">
+                        <label for="studentClass"><i class="fas fa-users"></i> Sinf</label>
+                        <select id="studentClass" class="form-control">
+                            <option value="">Sinfni tanlang</option>
+                            <option value="5">5-sinf</option>
+                            <option value="6">6-sinf</option>
+                            <option value="7">7-sinf</option>
+                            <option value="8">8-sinf</option>
+                            <option value="9">9-sinf</option>
+                            <option value="10">10-sinf</option>
+                            <option value="11">11-sinf</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col">
+                    <div class="form-group">
+                        <label for="testCode"><i class="fas fa-key"></i> Test Kodi</label>
+                        <input type="text" id="testCode" class="form-control" placeholder="Test kodini kiriting">
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-group" style="margin-top: 25px;">
+                        <button class="btn btn-primary" id="searchTestBtn">
+                            <i class="fas fa-search"></i> Testni Topish
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <h3>Topilgan Test</h3>
+                <div id="foundTestInfo" style="display: none;">
+                    <!-- Topilgan test ma'lumotlari bu yerga yuklanadi -->
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <button class="btn btn-success" id="startTestBtn" style="display: none;">
+                    <i class="fas fa-play"></i> Testni Boshlash
+                </button>
+            </div>
+            
+            <hr style="margin: 30px 0;">
+            
+            <div class="form-group">
+                <h3>Mavjud Testlar</h3>
+                <div class="tests-list" id="availableTestsList">
+                    <!-- Testlar bu yerga yuklanadi -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Test ishlash bo'limi -->
+        <div class="test-container" id="testTakingContainer">
+            <div class="test-header">
+                <h2 id="testTitle">Test Nomi</h2>
+                <div id="timer">45:00</div>
+            </div>
+            
+            <div class="test-info">
+                <div class="info-item">
+                    <span class="info-label">O'qituvchi</span>
+                    <span class="info-value" id="testTeacher">Familiya Ism</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Fan</span>
+                    <span class="info-value" id="testSubject">Algebra</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Sinf</span>
+                    <span class="info-value" id="testClass">9-sinf</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">O'quvchi</span>
+                    <span class="info-value" id="testStudent">Familiya Ism</span>
+                </div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="testProgress"></div>
+            </div>
+            
+            <div id="testQuestionsContainer">
+                <!-- Test savollari bu yerga yuklanadi -->
+            </div>
+            
+            <div class="button-group">
+                <button class="btn btn-warning" id="prevQuestionBtn">
+                    <i class="fas fa-arrow-left"></i> Oldingi
+                </button>
+                <button class="btn btn-primary" id="nextQuestionBtn">
+                    Keyingi <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="btn btn-success" id="finishTestBtn">
+                    <i class="fas fa-flag-checkered"></i> Testni Yakunlash
+                </button>
+            </div>
+        </div>
+
+        <!-- Natijalar bo'limi -->
+        <div class="results-container" id="studentResultsContainer">
+            <h2 class="section-title"><i class="fas fa-trophy"></i> Test Natijalari</h2>
+            
+            <div class="test-info">
+                <div class="info-item">
+                    <span class="info-label">Test</span>
+                    <span class="info-value" id="resultTestName">Test Nomi</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">O'qituvchi</span>
+                    <span class="info-value" id="resultTeacher">Familiya Ism</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">O'quvchi</span>
+                    <span class="info-value" id="resultStudent">Familiya Ism</span>
+                </div>
+            </div>
+            
+            <div class="score-circle" id="scoreCircle">
+                <div class="score-inner">
+                    <span id="scorePercentage">0%</span>
+                    <span class="score-label" id="scoreLabel">0/0</span>
+                </div>
+            </div>
+            
+            <div class="results-details">
+                <h3>Natija tafsilotlari</h3>
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Savol</th>
+                            <th>Sizning javobingiz</th>
+                            <th>To'g'ri javob</th>
+                            <th>Holat</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTableBody">
+                        <!-- Natijalar jadvali bu yerga yuklanadi -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <button class="btn btn-primary" id="backToStudentPanelBtn">
+                <i class="fas fa-arrow-left"></i> O'quvchi paneliga qaytish
+            </button>
+        </div>
+
+        <!-- Natijalar bo'limi (o'qituvchi uchun) -->
+        <div class="section teacher-results" id="teacherResultsContainer">
+            <h2 class="section-title"><i class="fas fa-chart-bar"></i> Test Natijalari: <span id="resultsTestName"></span></h2>
+            
+            <div class="test-info">
+                <div class="info-item">
+                    <span class="info-label">Test kodi</span>
+                    <span class="info-value" id="resultsTestCode">XXXXXX</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Fan</span>
+                    <span class="info-value" id="resultsTestSubject">Algebra</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Sinf</span>
+                    <span class="info-value" id="resultsTestClass">9-sinf</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Test ishlaganlar soni</span>
+                    <span class="info-value" id="resultsStudentsCount">0</span>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <h3>O'quvchilar natijalari</h3>
+                <div id="studentsResultsList">
+                    <!-- O'quvchilar natijalari bu yerga yuklanadi -->
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" id="backToTeacherPanelBtn">
+                <i class="fas fa-arrow-left"></i> O'qituvchi paneliga qaytish
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal oynasi -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content">
+            <h3 class="modal-title" id="modalTitle">Testni yakunlash</h3>
+            <p id="modalMessage">Hamma savollarga javob berdingizmi? Testni yakunlashni istaysizmi?</p>
+            <div style="display: flex; gap: 15px; margin-top: 25px;">
+                <button class="btn btn-danger" id="modalCancelBtn">Bekor qilish</button>
+                <button class="btn btn-success" id="modalConfirmBtn">Ha, yakunlash</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Interaktiv Test Platformasi &copy; 2023 - Testlar internetda saqlanadi</p>
+    </footer>
+
+    <script>
+        // =================== ASOSIY O'ZGARUVCHILAR ===================
+        const state = {
+            currentRole: 'teacher',
+            currentTest: null,
+            currentQuestionIndex: 0,
+            studentAnswers: [],
+            timer: null,
+            timeLeft: 0,
+            tests: []
+        };
+
+        // =================== DOM ELEMENTLARI ===================
+        const teacherSection = document.getElementById('teacherSection');
+        const studentSection = document.getElementById('studentSection');
+        const teacherBtn = document.getElementById('teacherBtn');
+        const studentBtn = document.getElementById('studentBtn');
+        const subjectOptions = document.querySelectorAll('.subject-option');
+        const selectedSubjectInput = document.getElementById('selectedSubject');
+        const questionsContainer = document.getElementById('questionsContainer');
+        const addQuestionBtn = document.getElementById('addQuestionBtn');
+        const createTestBtn = document.getElementById('createTestBtn');
+        const createdTestsList = document.getElementById('createdTestsList');
+        const studentNameInput = document.getElementById('studentName');
+        const studentClassInput = document.getElementById('studentClass');
+        const testCodeInput = document.getElementById('testCode');
+        const searchTestBtn = document.getElementById('searchTestBtn');
+        const foundTestInfo = document.getElementById('foundTestInfo');
+        const startTestBtn = document.getElementById('startTestBtn');
+        const availableTestsList = document.getElementById('availableTestsList');
+        const testTakingContainer = document.getElementById('testTakingContainer');
+        const studentResultsContainer = document.getElementById('studentResultsContainer');
+        const teacherResultsContainer = document.getElementById('teacherResultsContainer');
+        const confirmModal = document.getElementById('confirmModal');
+
+        // =================== ASOSIY FUNKSIYALAR ===================
+
+        // Rolni o'zgartirish
+        teacherBtn.addEventListener('click', () => switchRole('teacher'));
+        studentBtn.addEventListener('click', () => switchRole('student'));
+
+        function switchRole(role) {
+            state.currentRole = role;
+            
+            // Barcha bo'limlarni yashirish
+            teacherSection.classList.remove('active');
+            studentSection.classList.remove('active');
+            testTakingContainer.classList.remove('active');
+            studentResultsContainer.classList.remove('active');
+            teacherResultsContainer.classList.remove('active');
+            
+            // Tanlangan bo'limni ko'rsatish
+            if (role === 'teacher') {
+                teacherSection.classList.add('active');
+                loadCreatedTests();
+            } else {
+                studentSection.classList.add('active');
+                loadAvailableTests();
+            }
+        }
+
+        // Fanlarni tanlash
+        subjectOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                subjectOptions.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedSubjectInput.value = this.getAttribute('data-subject');
+            });
+        });
+
+        // Savol qo'shish
+        addQuestionBtn.addEventListener('click', function() {
+            const questionIndex = questionsContainer.children.length;
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question-editor';
+            questionDiv.innerHTML = `
+                <div class="form-group">
+                    <label>Savol ${questionIndex + 1}</label>
+                    <input type="text" class="form-control question-text" placeholder="Savol matnini kiriting">
+                </div>
+                <div class="form-group">
+                    <label>Variantlar</label>
+                    <div class="options-container">
+                        <div class="option-item">
+                            <input type="radio" name="correct-${questionIndex}" value="0" checked>
+                            <input type="text" class="form-control option-text" placeholder="A variant">
+                            <span class="correct-option">(To'g'ri javob)</span>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="correct-${questionIndex}" value="1">
+                            <input type="text" class="form-control option-text" placeholder="B variant">
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="correct-${questionIndex}" value="2">
+                            <input type="text" class="form-control option-text" placeholder="C variant">
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" name="correct-${questionIndex}" value="3">
+                            <input type="text" class="form-control option-text" placeholder="D variant">
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-danger remove-question-btn" type="button">
+                    <i class="fas fa-trash"></i> Savolni o'chirish
+                </button>
+            `;
+            
+            questionsContainer.appendChild(questionDiv);
+            
+            // O'chirish tugmasini qo'shish
+            questionDiv.querySelector('.remove-question-btn').addEventListener('click', function() {
+                if (questionsContainer.children.length > 1) {
+                    questionDiv.remove();
+                    updateQuestionNumbers();
+                }
+            });
+            
+            // To'g'ri javobni o'zgartirish
+            const radioInputs = questionDiv.querySelectorAll('input[type="radio"]');
+            radioInputs.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const optionItems = questionDiv.querySelectorAll('.option-item');
+                    optionItems.forEach(item => {
+                        const correctSpan = item.querySelector('.correct-option');
+                        if (correctSpan) correctSpan.remove();
+                    });
+                    
+                    const selectedItem = this.closest('.option-item');
+                    const correctSpan = document.createElement('span');
+                    correctSpan.className = 'correct-option';
+                    correctSpan.textContent = '(To\'g\'ri javob)';
+                    selectedItem.appendChild(correctSpan);
+                });
+            });
+        });
+
+        // Test yaratish
+        createTestBtn.addEventListener('click', function() {
+            const teacherName = document.getElementById('teacherName').value.trim();
+            const testName = document.getElementById('testName').value.trim();
+            const classLevel = document.getElementById('classLevel').value;
+            const testTime = document.getElementById('testTime').value;
+            const subject = selectedSubjectInput.value;
+            
+            if (!teacherName || !testName || !classLevel || !subject) {
+                showAlert('Iltimos, barcha maydonlarni to\'ldiring!', 'danger');
+                return;
+            }
+            
+            // Savollarni yig'ish
+            const questions = [];
+            const questionEditors = questionsContainer.querySelectorAll('.question-editor');
+            
+            if (questionEditors.length === 0) {
+                showAlert('Kamida bitta savol qo\'shishingiz kerak!', 'danger');
+                return;
+            }
+            
+            questionEditors.forEach(editor => {
+                const questionText = editor.querySelector('.question-text').value.trim();
+                const options = [];
+                const optionInputs = editor.querySelectorAll('.option-text');
+                const correctRadio = editor.querySelector('input[type="radio"]:checked');
+                
+                optionInputs.forEach(input => {
+                    options.push(input.value.trim());
+                });
+                
+                const correctAnswer = parseInt(correctRadio.value);
+                questions.push({ text: questionText, options, correctAnswer });
+            });
+            
+            // Test kodi yaratish
+            const testCode = generateTestCode();
+            
+            // Testni saqlash
+            const test = {
+                id: Date.now(),
+                code: testCode,
+                name: testName,
+                teacher: teacherName,
+                class: classLevel,
+                time: parseInt(testTime),
+                subject: subject,
+                questions: questions,
+                createdAt: new Date().toLocaleString(),
+                results: []
+            };
+            
+            // Lokal saqlash
+            state.tests.push(test);
+            localStorage.setItem('tests', JSON.stringify(state.tests));
+            
+            // Xabar ko'rsatish
+            document.getElementById('createdTestCode').textContent = testCode;
+            document.getElementById('teacherAlert').style.display = 'flex';
+            
+            // Formani tozalash
+            document.getElementById('testName').value = '';
+            questionsContainer.innerHTML = '';
+            addQuestion();
+            
+            // Testlar ro'yxatini yangilash
+            loadCreatedTests();
+            
+            // 5 soniyadan keyin xabarni yashirish
+            setTimeout(() => {
+                document.getElementById('teacherAlert').style.display = 'none';
+            }, 5000);
+        });
+
+        // Test kodini yaratish
+        function generateTestCode() {
+            return Math.random().toString(36).substring(2, 8).toUpperCase();
+        }
+
+        // Yaratilgan testlarni yuklash
+        function loadCreatedTests() {
+            createdTestsList.innerHTML = '';
+            
+            if (state.tests.length === 0) {
+                createdTestsList.innerHTML = '<p>Hozircha testlar mavjud emas.</p>';
+                return;
+            }
+            
+            state.tests.forEach(test => {
+                const testCard = document.createElement('div');
+                testCard.className = 'test-card';
+                testCard.innerHTML = `
+                    <div class="test-subject">${test.subject}</div>
+                    <h3>${test.name}</h3>
+                    <div class="test-meta">
+                        <span><i class="fas fa-user"></i> ${test.teacher}</span>
+                        <span><i class="fas fa-users"></i> ${test.class}-sinf</span>
+                    </div>
+                    <div class="test-meta">
+                        <span><i class="fas fa-question-circle"></i> ${test.questions.length} savol</span>
+                        <span><i class="fas fa-clock"></i> ${test.time} daqiqa</span>
+                    </div>
+                    <div class="test-code">${test.code}</div>
+                    <button class="btn btn-primary view-results-btn">
+                        <i class="fas fa-chart-bar"></i> Natijalarni ko'rish
+                    </button>
+                `;
+                
+                createdTestsList.appendChild(testCard);
+                
+                // Natijalarni ko'rish tugmasi
+                testCard.querySelector('.view-results-btn').addEventListener('click', function() {
+                    showTeacherResults(test.id);
+                });
+            });
+        }
+
+        // Mavjud testlarni yuklash
+        function loadAvailableTests() {
+            availableTestsList.innerHTML = '';
+            
+            if (state.tests.length === 0) {
+                availableTestsList.innerHTML = '<p>Hozircha mavjud testlar yo\'q.</p>';
+                return;
+            }
+            
+            state.tests.forEach(test => {
+                const testCard = document.createElement('div');
+                testCard.className = 'test-card';
+                testCard.innerHTML = `
+                    <div class="test-subject">${test.subject}</div>
+                    <h3>${test.name}</h3>
+                    <div class="test-meta">
+                        <span><i class="fas fa-user"></i> ${test.teacher}</span>
+                        <span><i class="fas fa-users"></i> ${test.class}-sinf</span>
+                    </div>
+                    <div class="test-meta">
+                        <span><i class="fas fa-question-circle"></i> ${test.questions.length} savol</span>
+                        <span><i class="fas fa-clock"></i> ${test.time} daqiqa</span>
+                    </div>
+                    <div class="test-code">${test.code}</div>
+                    <button class="btn btn-primary take-test-btn">
+                        <i class="fas fa-play"></i> Testni ishlash
+                    </button>
+                `;
+                
+                availableTestsList.appendChild(testCard);
+                
+                // Testni ishlash tugmasi
+                testCard.querySelector('.take-test-btn').addEventListener('click', function() {
+                    testCodeInput.value = test.code;
+                    searchTest();
+                });
+            });
+        }
+
+        // Testni qidirish
+        searchTestBtn.addEventListener('click', function() {
+            const testCode = testCodeInput.value.trim().toUpperCase();
+            const studentName = studentNameInput.value.trim();
+            const studentClass = studentClassInput.value;
+            
+            if (!testCode || !studentName || !studentClass) {
+                showAlert('Iltimos, barcha maydonlarni to\'ldiring!', 'danger');
+                return;
+            }
+            
+            // Testni topish
+            const test = state.tests.find(t => t.code === testCode);
+            
+            if (!test) {
+                showAlert('Bunday kodli test topilmadi!', 'danger');
+                foundTestInfo.style.display = 'none';
+                startTestBtn.style.display = 'none';
+                return;
+            }
+            
+            // Test ma'lumotlarini ko'rsatish
+            foundTestInfo.innerHTML = `
+                <div class="test-card">
+                    <div class="test-subject">${test.subject}</div>
+                    <h3>${test.name}</h3>
+                    <div class="test-meta">
+                        <span><i class="fas fa-user"></i> ${test.teacher}</span>
+                        <span><i class="fas fa-users"></i> ${test.class}-sinf</span>
+                    </div>
+                    <div class="test-meta">
+                        <span><i class="fas fa-question-circle"></i> ${test.questions.length} savol</span>
+                        <span><i class="fas fa-clock"></i> ${test.time} daqiqa</span>
+                    </div>
+                </div>
+            `;
+            
+            foundTestInfo.style.display = 'block';
+            startTestBtn.style.display = 'block';
+            
+            // Holatni saqlash
+            state.currentTest = test;
+        });
+
+        // Testni boshlash
+        startTestBtn.addEventListener('click', function() {
+            const studentName = studentNameInput.value.trim();
+            
+            if (!studentName) {
+                showAlert('Iltimos, ismingizni kiriting!', 'danger');
+                return;
+            }
+            
+            // O'quvchi panelini yashirish
+            studentSection.classList.remove('active');
+            
+            // Test konteynerni ko'rsatish
+            testTakingContainer.classList.add('active');
+            
+            // Test ma'lumotlarini o'rnatish
+            document.getElementById('testTitle').textContent = state.currentTest.name;
+            document.getElementById('testTeacher').textContent = state.currentTest.teacher;
+            document.getElementById('testSubject').textContent = state.currentTest.subject;
+            document.getElementById('testClass').textContent = `${state.currentTest.class}-sinf`;
+            document.getElementById('testStudent').textContent = studentName;
+            
+            // Vaqtni o'rnatish
+            state.timeLeft = state.currentTest.time * 60;
+            updateTimer();
+            state.timer = setInterval(updateTimer, 1000);
+            
+            // Savollarni yuklash
+            loadTestQuestions();
+            
+            // Javoblarni tozalash
+            state.studentAnswers = new Array(state.currentTest.questions.length).fill(null);
+            state.currentQuestionIndex = 0;
+        });
+
+        // Savollarni yuklash
+        function loadTestQuestions() {
+            const container = document.getElementById('testQuestionsContainer');
+            container.innerHTML = '';
+            
+            state.currentTest.questions.forEach((question, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-box';
+                questionDiv.style.display = index === 0 ? 'block' : 'none';
+                questionDiv.id = `question-${index}`;
+                
+                questionDiv.innerHTML = `
+                    <div class="question-text">${index + 1}. ${question.text}</div>
+                    <div class="options-list">
+                        ${question.options.map((option, optIndex) => `
+                            <div class="option" data-question="${index}" data-option="${optIndex}">
+                                ${String.fromCharCode(65 + optIndex)}) ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                container.appendChild(questionDiv);
+                
+                // Variantlarni tanlash
+                questionDiv.querySelectorAll('.option').forEach(option => {
+                    option.addEventListener('click', function() {
+                        const questionIndex = parseInt(this.getAttribute('data-question'));
+                        const optionIndex = parseInt(this.getAttribute('data-option'));
+                        
+                        const allOptions = document.querySelectorAll(`.option[data-question="${questionIndex}"]`);
+                        allOptions.forEach(opt => opt.classList.remove('selected'));
+                        
+                        this.classList.add('selected');
+                        state.studentAnswers[questionIndex] = optionIndex;
+                        updateProgress();
+                    });
+                });
+            });
+            
+            document.getElementById('prevQuestionBtn').addEventListener('click', showPreviousQuestion);
+            document.getElementById('nextQuestionBtn').addEventListener('click', showNextQuestion);
+            document.getElementById('finishTestBtn').addEventListener('click', function() {
+                showModal(
+                    'Testni yakunlash',
+                    'Hamma savollarga javob berdingizmi? Testni yakunlashni istaysizmi?',
+                    finishTest
+                );
+            });
+            
+            updateProgress();
+        }
+
+        // Testni yakunlash
+        function finishTest() {
+            clearInterval(state.timer);
+            confirmModal.classList.remove('active');
+            testTakingContainer.classList.remove('active');
+            calculateResults();
+        }
+
+        // Natijalarni hisoblash
+        function calculateResults() {
+            const studentName = studentNameInput.value.trim();
+            let correctAnswers = 0;
+            
+            state.currentTest.questions.forEach((question, index) => {
+                if (state.studentAnswers[index] === question.correctAnswer) {
+                    correctAnswers++;
+                }
+            });
+            
+            const totalQuestions = state.currentTest.questions.length;
+            const percentage = Math.round((correctAnswers / totalQuestions) * 100);
+            
+            // Natijalarni ko'rsatish
+            document.getElementById('resultTestName').textContent = state.currentTest.name;
+            document.getElementById('resultTeacher').textContent = state.currentTest.teacher;
+            document.getElementById('resultStudent').textContent = studentName;
+            document.getElementById('scorePercentage').textContent = `${percentage}%`;
+            document.getElementById('scoreLabel').textContent = `${correctAnswers}/${totalQuestions}`;
+            
+            // Progress doira
+            document.getElementById('scoreCircle').style.background = 
+                `conic-gradient(var(--secondary-color) 0% ${percentage}%, var(--light-color) ${percentage}% 100%)`;
+            
+            // Natijalar jadvali
+            const tableBody = document.getElementById('resultsTableBody');
+            tableBody.innerHTML = '';
+            
+            state.currentTest.questions.forEach((question, index) => {
+                const studentAnswer = state.studentAnswers[index];
+                const isCorrect = studentAnswer === question.correctAnswer;
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${question.text}</td>
+                    <td>${studentAnswer !== null ? question.options[studentAnswer] : 'Javob berilmagan'}</td>
+                    <td>${question.options[question.correctAnswer]}</td>
+                    <td class="${isCorrect ? 'correct-answer' : 'wrong-answer'}">
+                        ${isCorrect ? 'To\'g\'ri' : 'Noto\'g\'ri'}
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+            
+            // Natijalarni ko'rsatish
+            studentResultsContainer.classList.add('active');
+            
+            // Natijalarni saqlash
+            saveTestResults(studentName, correctAnswers, totalQuestions);
+        }
+
+        // Natijalarni saqlash
+        function saveTestResults(studentName, correctAnswers, totalQuestions) {
+            const result = {
+                studentName: studentName,
+                studentClass: studentClassInput.value,
+                correctAnswers: correctAnswers,
+                totalQuestions: totalQuestions,
+                percentage: Math.round((correctAnswers / totalQuestions) * 100),
+                completedAt: new Date().toLocaleString()
+            };
+            
+            const testIndex = state.tests.findIndex(t => t.code === state.currentTest.code);
+            if (testIndex !== -1) {
+                state.tests[testIndex].results.push(result);
+                localStorage.setItem('tests', JSON.stringify(state.tests));
+            }
+        }
+
+        // O'qituvchi uchun natijalarni ko'rsatish
+        function showTeacherResults(testId) {
+            const test = state.tests.find(t => t.id === testId);
+            
+            if (!test) return;
+            
+            teacherSection.classList.remove('active');
+            teacherResultsContainer.classList.add('active');
+            
+            document.getElementById('resultsTestName').textContent = test.name;
+            document.getElementById('resultsTestCode').textContent = test.code;
+            document.getElementById('resultsTestSubject').textContent = test.subject;
+            document.getElementById('resultsTestClass').textContent = `${test.class}-sinf`;
+            document.getElementById('resultsStudentsCount').textContent = test.results ? test.results.length : 0;
+            
+            const resultsList = document.getElementById('studentsResultsList');
+            resultsList.innerHTML = '';
+            
+            if (!test.results || test.results.length === 0) {
+                resultsList.innerHTML = '<p>Hozircha hech kim bu testni ishlamagan.</p>';
+                return;
+            }
+            
+            test.results.forEach((result, index) => {
+                const resultCard = document.createElement('div');
+                resultCard.className = 'student-result-card';
+                resultCard.innerHTML = `
+                    <h4>${result.studentName} (${result.studentClass}-sinf)</h4>
+                    <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                        <span>Ball: <strong>${result.correctAnswers}/${result.totalQuestions}</strong></span>
+                        <span>Foiz: <strong>${result.percentage}%</strong></span>
+                        <span>Vaqt: <strong>${result.completedAt}</strong></span>
+                    </div>
+                `;
+                resultsList.appendChild(resultCard);
+            });
+        }
+
+        // Yordamchi funksiyalar
+        function updateQuestionNumbers() {
+            const questions = questionsContainer.querySelectorAll('.question-editor');
+            questions.forEach((question, index) => {
+                question.querySelector('label').textContent = `Savol ${index + 1}`;
+                question.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    radio.name = `correct-${index}`;
+                });
+            });
+        }
+
+        function showPreviousQuestion() {
+            if (state.currentQuestionIndex > 0) {
+                document.getElementById(`question-${state.currentQuestionIndex}`).style.display = 'none';
+                state.currentQuestionIndex--;
+                document.getElementById(`question-${state.currentQuestionIndex}`).style.display = 'block';
+            }
+        }
+
+        function showNextQuestion() {
+            if (state.currentQuestionIndex < state.currentTest.questions.length - 1) {
+                document.getElementById(`question-${state.currentQuestionIndex}`).style.display = 'none';
+                state.currentQuestionIndex++;
+                document.getElementById(`question-${state.currentQuestionIndex}`).style.display = 'block';
+            }
+        }
+
+        function updateProgress() {
+            const answeredCount = state.studentAnswers.filter(a => a !== null).length;
+            const totalQuestions = state.currentTest.questions.length;
+            const percentage = (answeredCount / totalQuestions) * 100;
+            document.getElementById('testProgress').style.width = `${percentage}%`;
+        }
+
+        function updateTimer() {
+            const minutes = Math.floor(state.timeLeft / 60);
+            const seconds = state.timeLeft % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (state.timeLeft <= 0) {
+                clearInterval(state.timer);
+                finishTest();
+                return;
+            }
+            state.timeLeft--;
+        }
+
+        function showModal(title, message, confirmCallback) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('modalConfirmBtn').onclick = function() {
+                confirmCallback();
+                confirmModal.classList.remove('active');
+            };
+            confirmModal.classList.add('active');
+        }
+
+        function showAlert(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-triangle'}"></i> ${message}`;
+            
+            const container = state.currentRole === 'teacher' ? teacherSection : studentSection;
+            container.insertBefore(alertDiv, container.firstChild);
+            
+            setTimeout(() => alertDiv.remove(), 5000);
+        }
+
+        // Panelga qaytish
+        document.getElementById('backToStudentPanelBtn').addEventListener('click', function() {
+            studentResultsContainer.classList.remove('active');
+            studentSection.classList.add('active');
+        });
+
+        document.getElementById('backToTeacherPanelBtn').addEventListener('click', function() {
+            teacherResultsContainer.classList.remove('active');
+            teacherSection.classList.add('active');
+        });
+
+        document.getElementById('modalCancelBtn').addEventListener('click', function() {
+            confirmModal.classList.remove('active');
+        });
+
+        // Dasturni ishga tushirish
+        document.addEventListener('DOMContentLoaded', function() {
+            // Testlarni yuklash
+            const savedTests = localStorage.getItem('tests');
+            if (savedTests) {
+                state.tests = JSON.parse(savedTests);
+            }
+            
+            // Birinchi savolni qo'shish
+            addQuestion();
+            
+            // 5 soniyadan keyin xabarni yashirish
+            setTimeout(() => {
+                document.getElementById('infoAlert').style.display = 'none';
+            }, 5000);
+        });
+
+    </script>
+</body>
+</html>
